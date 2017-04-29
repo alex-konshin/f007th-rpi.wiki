@@ -52,7 +52,7 @@ There are several ways to do it. I actually cross-build this project in Eclipse 
 You can look at [this good instruction about setting up Eclipse for cross-compilation](http://www.cososo.co.uk/2015/12/cross-development-using-eclipse-and-gcc-for-the-rpi/).  
 
 ##### Building on Raspberry Pi
-- You need to install [libcurl](https://curl.haxx.se/libcurl/) and [pigpio](http://abyz.co.uk/rpi/pigpio/index.html) libraries.
+- You need to install [libcurl library](https://curl.haxx.se/libcurl/).
 ```
 sudo apt-get install libcurl4-openssl-dev
 ```
