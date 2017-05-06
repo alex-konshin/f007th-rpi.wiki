@@ -80,6 +80,8 @@ sudo apt install make
 sudo apt install gcc
 sudo apt install g++
 ```
+- Build [gpio-ts module](https://github.com/alex-konshin/gpio-ts)
+
 - Install [libcurl library](https://curl.haxx.se/libcurl/).
 ```
 sudo apt-get install libcurl4-openssl-dev
