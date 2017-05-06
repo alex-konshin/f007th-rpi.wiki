@@ -73,15 +73,7 @@ git clone https://github.com/alex-konshin/f007th-rpi.git
 - Executables are created in directory `f007th-rpi/bin`. Note that you must run them with root privileges (for example with `sudo`). Use Ctrl-C to terminate the program.
 
 ##### Building on MinnowBoard
-- Install gcc, g++, make and linux headers if they are not installed yet.
-```
-sudo apt-get install linux-headers-$(uname -r)
-sudo apt install make
-sudo apt install gcc
-sudo apt install g++
-```
-- Build [gpio-ts module](https://github.com/alex-konshin/gpio-ts)
-
+- Build [gpio-ts module](https://github.com/alex-konshin/gpio-ts) first.
 - Install [libcurl library](https://curl.haxx.se/libcurl/).
 ```
 sudo apt-get install libcurl4-openssl-dev
