@@ -19,7 +19,7 @@ Following platforms are supported and tested:
 - Raspberry Pi 3
 - [Banana Pi M3](https://bananapi.gitbooks.io/bpi-m3/content/en/)
 - [ODROID C2](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G145457216438&tab_idx=1)
-- [MinnowBoard MAX/Turbot](https://www.minnowboard.org/) tested with [MinnowBoard Turbot QUAD Core Board](https://store.netgate.com/Turbot4.aspx)
+- [MinnowBoard MAX/Turbot](https://www.minnowboard.org/) (tested with [MinnowBoard Turbot QUAD Core Board](https://store.netgate.com/Turbot4.aspx))
 
 ##### Raspberry Pi
 There are 3 executables on this platform: You can use it with pigpio library
