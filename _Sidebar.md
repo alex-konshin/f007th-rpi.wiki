@@ -12,7 +12,7 @@
 # [Running the utility](Running-the-utility)
 * [Command line arguments](Command-line-arguments)
 * [Configuration file](Configuration-file)
-** [Examples of configuration file](Configuration-file#example-of-configuration-file)
+* [Examples of configuration file](Configuration-file#example-of-configuration-file)
 
 # [REST API](REST-API)
 
