@@ -1,0 +1,15 @@
+=== Running the utility ===
+There are 2 executables in this project: `f007th-rpi_send sends`
+; f007th-rpi_send
+This executable requires [http://abyz.me.uk/rpi/pigpio/ pigpio library] to be installed and '''must be run as root''' (via sudo).
+* Note that the library is available on '''Raspberry Pi only'''. As result this executable is available on Raspberry Pi platform only.
+* This executable takes timestamps at application level rather than kernel level. The precision of timestamps is very important for reliable decoding of signals.
+In general this executable provides worse percent of successfully decoded messages than f007th-send.
+; f007th-send
+It is the same as above but uses [https://github.com/alex-konshin/gpio-ts gpio-ts driver]. This executable does not require root privileges but '''gpio-ts module must be already loaded''' (it can be loaded during system boot).
+
+
+The utility has multiple command line parameters. But any of them can specified in a configuration file.
+Note that many features can be set in configuration file only because corresponded command line options do not exist.
+
+
