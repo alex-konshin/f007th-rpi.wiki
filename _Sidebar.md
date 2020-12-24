@@ -1,2 +1,2 @@
 # Overview
-[Overview](home.md)
+[Overview](wiki/home.md)
