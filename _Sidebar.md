@@ -1,5 +1,7 @@
 # [Overview](Home)
-* [Supported platforms](Home#supported-platforms)
+* [Supported platforms](Home#supported-sensors)
+* [Supported sensors](Home#supported-platforms)
 # [How to build](How-to-build)
 * [Building on Raspberry Pi](Building-on-Raspberry-Pi)
 * [Building on MinnowBoard](Building-on-MinnowBoard)
+# [Running the utility](Running-the-utility)
