@@ -7,8 +7,8 @@ Alex Konshin <akonshin@gmail.com>
 
 ### Overview
 The main goal of this project is to intercept and decode radio signals from temperature/humidity sensors and show on console or send this received data to REST/[InfluxDB](https://www.influxdata.com/products/influxdb-overview/) servers and/or [MQTT](http://mqtt.org/) broker.
-It is also possible to retrieve the current values via HTTP. 
-Support for MQTT is currently experimental and instructions are under development. If you want to help to test this new feature then please contact the developer.
+It is also possible to retrieve the current values via HTTP and even get some HTML pages. 
+[Support of MQTT](Support-of-MQTT) is still experimental. If you want to help to test this new feature then please contact the developer.
 
 The command can send data to InfluxDB server or virtually any REST server that supports PUT requests.
 How to setup these servers? It is out of the scope of this instruction because there are many possible solutions.
@@ -19,7 +19,9 @@ The value of field `temperature` is integer number of dF ("deciFahrenheit" = 1/1
 
 Instructions for InfluxDB can be found on site [https://docs.influxdata.com/influxdb/v1.2/introduction/installation/](https://docs.influxdata.com/influxdb/v1.2/introduction/installation/).
 The command sends 3 types of metrics: "temperature", "humidity" and "sensor_battery_status" with tags "type" (one of "F007TH", "00592TXR", "TX7", "HG02832", "WH2", "FT007TH"), "channel" and "rolling_code".
-The value of "temperature" is in Fahrenheit. Note that rolling code is changed when you replace batteries.
+Note that rolling code is changed when you replace batteries.
+
+You can assign action to some events. Actions may be changed accordingly to specified schedule.
 
 ### Supported receivers
 The data is received with cheap RF 433.92MHz receivers like [RXB6](http://www.jmrth.com/en/images/proimages/RXB6_en_v3.pdf), [SeeedStudio RF-R-ASK](https://www.seeedstudio.com/433MHz-ASK%26amp%3BOOK-Super-heterodyne-Receiver-module-p-2205.html), RX-RM-5V, etc.

@@ -1,6 +1,6 @@
 # [Overview](Home)
-* [Supported platforms](Home#supported-sensors)
-* [Supported sensors](Home#supported-platforms)
+* [Supported platforms](Home#supported-platforms)
+* [Supported sensors](Home#supported-sensors)
 * [Supported receivers](Home#supported-receivers)
 * [Example of wiring RXB6 to Raspberry Pi](Example-of-wiring-RXB6-to-Raspberry-Pi)
 
