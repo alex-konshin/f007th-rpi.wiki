@@ -1,7 +1,7 @@
 This article is about configuring parameters and rules of f007th utility related to interaction with MQTT broker.
 
 Support for MQTT is still experimental but it should work. 
-Please ask questions, provide feedback and report any problems if you use this feature. It will help to improve the support of MQTT i this utility.
+Please ask questions, provide feedback and report any problems if you use this feature. It will help to improve the support of MQTT in this utility.
 
 The implementation of MQTT support is based on [Mosquitto](https://github.com/eclipse/mosquitto) library. The exact list of supported versions of MQTT protocols depends on the version of the library.
 

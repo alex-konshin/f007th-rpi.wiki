@@ -27,7 +27,7 @@ sensor <type> [<channel>] <rolling_code> <name>
 Defines a sensor and gives a name to it. This name is printed or sent to server with sensor's data. An argument `<name>` can be any word without blanks or quoted string.\
 Argument `<type>` could be one of (case insensitive): `f007th`, `f007tp`, `00592txr`, `hg02832`, `tx6`, `wh2`, `ft007th`.\
 Argument `<rolling_code>` may be decimal number or hex number started with `0x`.\
-Warning: Argument `<channel>` is not optional: You must specify it if this particular sensor type has channels:\
+Warning: Argument `<channel>` is not optional: You must specify it if this particular sensor type has channels:
 - For sensors of type 00592txr the value of channel is A, B or C.
 - For sensors f007th and f007tp it should be a number 1..8.
 - For sensors hg02832 it should be number 1..3.
