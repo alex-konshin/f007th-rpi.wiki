@@ -14,7 +14,11 @@ Examples of valid requests:
 ```
 
 ## Request `version`
-Return the current version of the utility.
+Return the current version of the utility.\
+An example of response `/api/version`:
+```
+{"application_version":"5.0","api_version":"1.0"}
+```
 
 ## Request `sensors`
 No parameters.\
@@ -23,7 +27,7 @@ Options:
 - `celsius={0|1}`
 - `format={0|1|full|brief}` - Specifies the format of output JSON. The default value is 0 or `full`.
 
-An example of response with `format=0`(default) or `format=full`:
+An example of response for request with `format=0`(default) or `format=full`:
 ```
 [
 {"time":"2020-12-24 13:49:16-0500","type":"F007TH","channel":"5","rolling_code":174,"name":"Kitchen","temperature":718,"humidity":26,"battery_ok":true,"t_hist":3,"h_hist":2},
@@ -41,7 +45,7 @@ An example of response with `format=0`(default) or `format=full`:
 ]
 ```
 
-An example of response with `format=1` or `format=brief`:
+An example of response for request with `format=1` or `format=brief`:
 ```
 [
 {"name":"Kitchen","last":2,"temperature":71.8,"humidity":26,"battery_ok":true,"t_hist":3,"h_hist":2},
@@ -64,7 +68,7 @@ This request may have parameter - the name of the sensor.\
 Without the parameter it returns the current (actually the last received) temperatures from all sensors defined in the configuration of the utility.\    
 Options:
 - `celsius={0|1}`
-An example of response with `/api/temperature?scale=C`:
+An example of response for request `/api/temperature?scale=C`:
 ```
 {
 "Kitchen":22.1,
@@ -91,7 +95,7 @@ The response is an array of JSON objects with fields `t` and `y`.
 The value of `t` is the time. The format of representation of time depends on the value of option `utc`. If `utc=0`(the default value) then time format is like `2020-12-24 13:48:19-0500`. If `utc=1` then the format is ISO 8601 like `2020-12-24T18:51:52Z`.\
 The value of `y` is temperature. The scale is defined by option `celsius`(default is `0` and it means Fahrenheit scale) but the value is always multiplied to 10. For example, if `y=527` then the actual value is 52.7F.
     
-An example of response with `/api/temperature/Backyard?scale=F10` (output is truncated):
+An example of response for request `/api/temperature/Backyard?scale=F10` (output is truncated):
 ```
 [{"t":"2020-12-24 13:48:19-0500","y":527},{"t":"2020-12-24 13:48:19-0500","y":527},{"t":"2020-12-24 13:51:52-0500","y":525}]
 ``` 
