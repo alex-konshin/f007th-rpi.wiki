@@ -1,2 +1,4 @@
 # Overview
-[Overview](Home.md)
+[Overview](Home)
+
+[How to build](How to build)
