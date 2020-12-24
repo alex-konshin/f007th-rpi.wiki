@@ -34,7 +34,7 @@ There are 2 executables on this platform:
 ##### Banana Pi M3, ODROID C2, MinnowBoard.
 On these platforms only **f007th-send** is supported and tested. This utility sends received and decoded data to a remote InfluxDB or REST server. It does not require root privileges but [gpio-ts module](https://github.com/alex-konshin/gpio-ts) must be already loaded.
 
-[How to build](How-to-build)
+### [How to build](How-to-build)
 * [Building on Raspberry Pi](Building-on-Raspberry-Pi)
 * [Building on MinnowBoard](Building-on-MinnowBoard)
 
