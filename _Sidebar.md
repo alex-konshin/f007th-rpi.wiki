@@ -14,10 +14,10 @@
 * [Configuration file](Configuration-file)
 * [Examples of configuration file](Configuration-file#example-of-configuration-file)
 
-# [REST API](REST-API)
-
 # [Support of MQTT](Support-of-MQTT)
 * [Building the utility with MQTT support](Support-of-MQTT#building-the-utility-with-mqtt-support).
 * [Utility Configuration with MQTT support](Support-of-MQTT#utility-configuration)
 * [Example of configuration file with MQTT](Support-of-MQTT#example-of-configuration-file-with-mqtt)
+
+# [REST API](REST-API)
 

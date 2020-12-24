@@ -19,8 +19,8 @@ action_rule id=test2 sensor="Alex office"
   cmd_lo="echo \"test2 cmd_lo %F\""
 ``` 
 
-### Configuration file commands:
-##### sensor
+## Configuration file commands
+### Command `sensor`
 ```
 sensor <type> [<channel>] <rolling_code> <name>
 ```
@@ -33,7 +33,7 @@ Warning: Argument `<channel>` is not optional: You must specify it if this parti
 - For sensors hg02832 it should be number 1..3.
 - Sensors TX6/TX7U, WH2, ft007th(do not confuse with f007th) have no channels. They are distinguished by rolling code only.
 
-##### httpd
+### Command `httpd`
 ```
 httpd [port=]<port> [www_root=<www_content_director>]
 ```
@@ -44,7 +44,7 @@ For example, if you put file index.html (or any other HTML file) in this directo
 Note that the utility intentionally does not provide any support for directory listing.\
 Example of index.html is provided in directory `samples` in the project repository. This example shows a table of defined sensors and chart of temperature for last 24 hours.
 
-##### action_rule
+### Command `action_rule`
 ```
 action_rule id=<rule_id> sensor=<sensor_name> metric={F|C|H|B} [cmd_lo=<system_command>] [cmd_in=<system_command>] [cmd_hi=<system_command>] bounds=<schedule_with_ranges>
 ```
@@ -52,7 +52,7 @@ Defines the action to be executed when the current value (defined by metric) pas
   
 
 
-#### Example of configuration file
+## Example of configuration file
 ```
 # Commands/options MUST start at the first position of the line.
 # If line starts with blanks then it continue the definition from the previous line.
