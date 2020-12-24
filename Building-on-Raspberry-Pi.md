@@ -1,3 +1,5 @@
+If you want to include MQTT support then please read this [special instruction](Support-of-MQTT#building-the-utility-with-mqtt-support).  
+
 - You need to install [libcurl](https://curl.haxx.se/libcurl/) and [microhttpd](https://www.gnu.org/software/libmicrohttpd/) libraries.
 ```
 sudo apt-get update
@@ -20,4 +22,7 @@ git clone https://github.com/alex-konshin/f007th-rpi.git
 ```
 /bin/sh f007th-rpi/build.sh
 ```
-- Executables are created in directory `f007th-rpi/bin`. Note that some of them must be run with root privileges (for example with `sudo`). Use Ctrl-C or command kill to terminate utilities.
+- Executables are created in directory `f007th-rpi/bin`.
+
+Note that `f007th-rpi_send` must be run with root privileges (for example, with `sudo`). 
+Use Ctrl-C or command kill to terminate utilities.
