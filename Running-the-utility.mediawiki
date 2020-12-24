@@ -8,7 +8,7 @@ In general this executable provides worse percent of successfully decoded messag
 ; f007th-send
 It is the same as above but uses [https://github.com/alex-konshin/gpio-ts gpio-ts driver]. This executable does not require root privileges but '''gpio-ts module must be already loaded''' (it can be loaded during system boot).
 
- The utility has multiple command line parameters. But any of them can specified in a configuration file.
+The utility has multiple command line parameters. But any of them can specified in a configuration file.
 Note that many features can be set in configuration file only because corresponded command line options do not exist.
 
 
