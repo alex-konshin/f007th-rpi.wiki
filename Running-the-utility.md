@@ -42,7 +42,7 @@ disown
 ```
   
 Send data to Loopback (REST server) on server `qnap.dom`:
-'''
+```
 f007th-send http://qnap.dom:3000/api/roomtemps
 ``` 
 or
