@@ -1,5 +1,5 @@
 # [Overview](Home)
-
+* [Supported platforms](Home#supported-platforms)
 # [How to build](How-to-build)
 * [Building on Raspberry Pi](Building-on-Raspberry-Pi)
 * [Building on MinnowBoard](Building-on-MinnowBoard)
