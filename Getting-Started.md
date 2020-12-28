@@ -11,7 +11,7 @@ This article also provides useful recommendations.
 Note that RPi 4B is more powerful but it is also hotter that RPi 3B. You may consider to get a case with fan.  
 For example we are running the utility with RPi 4B with [EleDuino Raspberry PI 4 Aluminum Case with Dual Intelligent Temperature Control Fan](https://www.amazon.com/gp/product/B07VPQP15T).
 ![EleDuino Raspberry PI 4 Aluminum Case with Dual Intelligent Temperature Control Fan](images/EleDuino_RPi4_Case.png)
-* The utility is Obviously more RAM is better.
+* Obviously more RAM is better.
 * The utility is tested on Raspbian OS. It is possible to build it on Ubuntu or other Linux distributes but it is not tested and you may have some difficulties.
 
 ### Receiver
@@ -38,7 +38,8 @@ For example, Fine Offset Electronics WH2 and Telldus FT007TH (and many others FT
  
 * Some sensors have notion of channels. Actually this is just some field in their RF packages. But it simplifies distinguishing of sensors of the same type. Note that your neighbor may also have sensors of the same type.
 The utility can distinguish sensors by "rolling code" that is usually 7 or 8 bits but its value is changed every time you replace their batteries. Then you need to update rolling codes in the utility configuration. 
-The channel number is set by dip switch on the sensor itself. But usually the number of supported channels is very limited.\
+The channel number is set by dip switch on the sensor itself. But usually the number of supported channels is very limited.
+
 Sensor type                   | Number of channels
 ----------------------------- | -------------
 AcuRite 00592TXR              | 3 (A,B,C)
