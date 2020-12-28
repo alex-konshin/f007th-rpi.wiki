@@ -1,0 +1,62 @@
+This is step-by-step instruction to get a simple initial setup on Raspberry Pi (with notes about other supported platforms). 
+In this instruction it is assumed that you already have ssh access to your Raspberry Pi and have some knowledge about installing/updating software on this platform.
+This article also provides useful recommendations.
+
+## Prerequisites
+### Platform
+* The recommended platform is Raspberry Pi 4B but 3B also works fine. The utility is tested on both 3B and 4B.
+* Metal case is better for 2 reasons:
+  * CPU may be hot and requires cooling. Metals better conduct heat than plastics.
+  * The board itself makes a lot of RF noise. Metal case screens this noise.
+Note that RPi 4B is more powerful but it is also hotter that RPi 3B. You may consider to get a case with fan.  
+For example we are running the utility with RPi 4B with [EleDuino Raspberry PI 4 Aluminum Case with Dual Intelligent Temperature Control Fan](https://www.amazon.com/gp/product/B07VPQP15T).
+![EleDuino Raspberry PI 4 Aluminum Case with Dual Intelligent Temperature Control Fan](images/EleDuino_RPi4_Case.png)
+* The utility is Obviously more RAM is better.
+* The utility is tested on Raspbian OS. It is possible to build it on Ubuntu or other Linux distributes but it is not tested and you may have some difficulties.
+
+### Receiver
+* Currently the utility supports 433.92MHz RF receivers and sensors with [ASK/OOK modulation](https://en.wikipedia.org/wiki/On%E2%80%93off_keying) only. 
+Theoretically it may work with other receiver-sensor pairs that use different frequency if they protocol is compatible with one of supported sensor type. 
+While it is known that some sensors have 315MHz/868MHz/915Mhz clones in different countries but it is not tested. 
+* The utility can work with many receivers but it is carefully tested with RXB6 and SeeedStudio RF-R-ASK only.
+  * You can buy RXB6 clones from many manufacturers.
+  * Both these receivers have good reception.
+  * Both these receivers can be powered with 3V. It means that you can connect them directly to you Raspberry Pi without additional resistors. See an [example of wiring RXB6 to Raspberry Pi](Example-of-wiring-RXB6-to-Raspberry-Pi).
+* Antenna could be pretty simple. Obviously reception depends on the quality of the antenna but the difference is not dramatic. Actually RXB6 works even without antenna. 
+There is no need to buy it. You can easily make it by yourself. The following antennas are tested: 
+  * [433 MHz Coil Loaded Antenna](https://www.instructables.com/433-MHz-Coil-loaded-antenna/)
+  * Just simple jumper wire with right length (17.28 cm / 6.80 inch) can also work fine.
+
+### Sensors
+Some type of sensors are better than others in terms of signal quality.
+There are several things that you should take into account.
+* The utility supports only sensor types that are listed [here](Home#supported-sensors).
+Sensors uses different modulations and different ways to encode data. Currently the utility supports receivers with [ASK/OOK modulation](https://en.wikipedia.org/wiki/On%E2%80%93off_keying) only. 
+Almost every sensor type uses its unique protocol that is not compatible with other types. 
+At the same time there are sensor types with have many clones that can be bought under different brands without or with just little changes.
+For example, Fine Offset Electronics WH2 and Telldus FT007TH (and many others FT007TH clones) are almost the same and their signal modulation and encoding are the same but their packages are different in one bit.
+ 
+* Some sensors have notion of channels. Actually this is just some field in their RF packages. But it simplifies distinguishing of sensors of the same type. Note that your neighbor may also have sensors of the same type.
+The utility can distinguish sensors by "rolling code" that is usually 7 or 8 bits but its value is changed every time you replace their batteries. Then you need to update rolling codes in the utility configuration. 
+The channel number is set by dip switch on the sensor itself. But usually the number of supported channels is very limited.\
+Sensor type                   | Number of channels
+----------------------------- | -------------
+AcuRite 00592TXR              | 3 (A,B,C)
+Ambient Weather F007TH/F007TP | 8 (1..8)
+Auriol HG02832                | 3 (1..3)
+LaCrosse TX3/TX6/TX7          | No channels
+Fine Offset Electronics WH2   | No channels
+Telldus FT007TH               | No channels
+
+* Of course reliability and distance of reception is important. There is some personal opinion about supported sensors:
+  * AcuRite 00592TXR sends data very frequently (probably every 15 seconds) and it can be receive from longer distance. For example, I receive data from outside sensor of my neighbor and I don't even know where it is located.
+  * Ambient Weather F007TH sends data about once per minute and has good signal quality. The range is probably worse than AcuRite 00592TXR but it is still good. Sometimes I receive data from sensor F007TP which is probably is in a pool of one of my neighbor. I currently have 9 F007TH sensors.
+  * For unknown reason sensor LaCrosse TX7U works worse than others. It sends temperature and humidity in separate packages and repeat them several times but still I observe undecoded data from this sensor. Maybe I need to look at it closely.         
+  * Never owned Fine Offset Electronics WH2 and Telldus FT007TH. Their support was implemented and tested with help of user who owns them. It works for the user but I have never even seen it.
+
+  
+  
+  
+ 
+
+
