@@ -135,26 +135,27 @@ git pull
 Executables will be copied in folder `~/f007th-rpi/bin`
 
 - If something went wrong then it is better to build the utility from scratch:
-  * Don't forget to copy you configuration files to some other directory if they are located in `~/f007th-rpi`.
+  * Don't forget to copy your configuration files to some other directory if they are located in `~/f007th-rpi`.
   * Delete the folder with command `rm -R ~/f007th-rpi`
   * Re-clone sources with command `git clone https://github.com/alex-konshin/f007th-rpi.git`
   * Re-build binaries with command `/bin/sh f007th-rpi/build.sh`
   * Restore your configuration file.
   
 ### First start of the utility
-- Load gpio-ts driver if you decided to run the utility with gpio-ts driver. See more detailed [instruction](https://github.com/alex-konshin/gpio-ts#loading-and-unloading-the-driver) in gpio-ts project. 
-```
-sudo insmod gpio-ts.ko gpios=27
-```
+- Load gpio-ts driver if you decided to run the utility with gpio-ts driver and if it has not been already loaded.\
+See more detailed [instruction](https://github.com/alex-konshin/gpio-ts#loading-and-unloading-the-driver) in gpio-ts project. 
+  ```
+  sudo insmod gpio-ts.ko gpios=27
+  ```
 - Start the utility with enabled HTTP server. In the following command port 8888 will be assigned to built-in HTTP server:
   * with gpio-ts driver:
-```
-~/f007th-rpi/bin/f007th-send -C -A --httpd=8888
-```   
+  ```
+  ~/f007th-rpi/bin/f007th-send -C -A --httpd=8888
+  ```   
   * with pigpio library:
-```
-sudo ~/f007th-rpi/bin/f007th-rpi_send -C -A --httpd=8888
-```   
+  ```
+  sudo ~/f007th-rpi/bin/f007th-rpi_send -C -A --httpd=8888
+  ```   
 - You should observe some output on console.   
 *This instruction is not finished yet*
 
@@ -163,22 +164,22 @@ sudo ~/f007th-rpi/bin/f007th-rpi_send -C -A --httpd=8888
   * Open page `http://<host>:8888/api/sensors` in your favorite web browser on any machine on your local network. Just replace `<host` with your RPi host name or IP address.
   You will get JSON with the list of all sensors which data has been received and decoded.
   For example:
-```
-[
-{"time":"2020-12-24 13:49:16-0500","type":"F007TH","channel":"5","rolling_code":174,"name":"Kitchen","temperature":718,"humidity":26,"battery_ok":true,"t_hist":3,"h_hist":2},
-{"time":"2020-12-24 13:51:27-0500","type":"00592TXR","channel":"A","rolling_code":92,"name":"Neighbor 1","temperature":537,"humidity":62,"battery_ok":true,"t_hist":7,"h_hist":2},
-{"time":"2020-12-24 13:48:13-0500","type":"F007TH","channel":"1","rolling_code":13,"name":"Server room","temperature":813,"humidity":10,"battery_ok":true,"t_hist":2,"h_hist":2},
-{"time":"2020-12-24 13:50:20-0500","type":"F007TH","channel":"4","rolling_code":12,"name":"Alex office","temperature":761,"humidity":26,"battery_ok":true,"t_hist":3,"h_hist":2},
-{"time":"2020-12-24 13:51:52-0500","type":"00592TXR","channel":"A","rolling_code":146,"name":"Backyard","temperature":525,"humidity":69,"battery_ok":true,"t_hist":3,"h_hist":2},
-{"time":"2020-12-24 13:48:20-0500","type":"TX7","rolling_code":104,"name":"Attic TX7U","temperature":681,"t_hist":2},
-{"time":"2020-12-24 13:48:22-0500","type":"F007TH","channel":"8","rolling_code":227,"name":"Dining room","temperature":757,"humidity":24,"battery_ok":true,"t_hist":2,"h_hist":2},
-{"time":"2020-12-24 13:49:48-0500","type":"F007TH","channel":"8","rolling_code":95,"name":"Dirty room","temperature":606,"humidity":79,"battery_ok":true,"t_hist":3,"h_hist":2},
-{"time":"2020-12-24 13:49:29-0500","type":"F007TH","channel":"3","rolling_code":85,"name":"Roman room","temperature":714,"humidity":32,"battery_ok":true,"t_hist":3,"h_hist":2},
-{"time":"2020-12-24 13:52:05-0500","type":"F007TH","channel":"6","rolling_code":139,"name":"TV room","temperature":708,"humidity":30,"battery_ok":true,"t_hist":3,"h_hist":2},
-{"time":"2020-12-24 13:48:57-0500","type":"F007TH","channel":"7","rolling_code":249,"name":"Garage","temperature":526,"humidity":49,"battery_ok":true,"t_hist":2,"h_hist":2},
-{"time":"2020-12-24 13:49:00-0500","type":"F007TH","channel":"2","rolling_code":184,"name":"Main bedroom","temperature":710,"humidity":33,"battery_ok":true,"t_hist":2,"h_hist":2}
-]
-```  
+  ```
+  [
+  {"time":"2020-12-24 13:49:16-0500","type":"F007TH","channel":"5","rolling_code":174,"name":"Kitchen","temperature":718,"humidity":26,"battery_ok":true,"t_hist":3,"h_hist":2},
+  {"time":"2020-12-24 13:51:27-0500","type":"00592TXR","channel":"A","rolling_code":92,"name":"Neighbor 1","temperature":537,"humidity":62,"battery_ok":true,"t_hist":7,"h_hist":2},
+  {"time":"2020-12-24 13:48:13-0500","type":"F007TH","channel":"1","rolling_code":13,"name":"Server room","temperature":813,"humidity":10,"battery_ok":true,"t_hist":2,"h_hist":2},
+  {"time":"2020-12-24 13:50:20-0500","type":"F007TH","channel":"4","rolling_code":12,"name":"Alex office","temperature":761,"humidity":26,"battery_ok":true,"t_hist":3,"h_hist":2},
+  {"time":"2020-12-24 13:51:52-0500","type":"00592TXR","channel":"A","rolling_code":146,"name":"Backyard","temperature":525,"humidity":69,"battery_ok":true,"t_hist":3,"h_hist":2},
+  {"time":"2020-12-24 13:48:20-0500","type":"TX7","rolling_code":104,"name":"Attic TX7U","temperature":681,"t_hist":2},
+  {"time":"2020-12-24 13:48:22-0500","type":"F007TH","channel":"8","rolling_code":227,"name":"Dining room","temperature":757,"humidity":24,"battery_ok":true,"t_hist":2,"h_hist":2},
+  {"time":"2020-12-24 13:49:48-0500","type":"F007TH","channel":"8","rolling_code":95,"name":"Dirty room","temperature":606,"humidity":79,"battery_ok":true,"t_hist":3,"h_hist":2},
+  {"time":"2020-12-24 13:49:29-0500","type":"F007TH","channel":"3","rolling_code":85,"name":"Roman room","temperature":714,"humidity":32,"battery_ok":true,"t_hist":3,"h_hist":2},
+  {"time":"2020-12-24 13:52:05-0500","type":"F007TH","channel":"6","rolling_code":139,"name":"TV room","temperature":708,"humidity":30,"battery_ok":true,"t_hist":3,"h_hist":2},
+  {"time":"2020-12-24 13:48:57-0500","type":"F007TH","channel":"7","rolling_code":249,"name":"Garage","temperature":526,"humidity":49,"battery_ok":true,"t_hist":2,"h_hist":2},
+  {"time":"2020-12-24 13:49:00-0500","type":"F007TH","channel":"2","rolling_code":184,"name":"Main bedroom","temperature":710,"humidity":33,"battery_ok":true,"t_hist":2,"h_hist":2}
+  ]
+  ```  
 
 *This instruction is not finished yet*
 For now please see article [Running the utility](Running-the-utility).
