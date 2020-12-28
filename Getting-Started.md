@@ -157,7 +157,9 @@ See more detailed [instruction](https://github.com/alex-konshin/gpio-ts#loading-
   sudo ~/f007th-rpi/bin/f007th-rpi_send -C -A --httpd=8888
   ```   
 - You should observe some output on console.   
-*This instruction is not finished yet*
+``` diff
+! This instruction is not finished yet
+```
 
 - Get rolling codes of your sensors. You will need them to define your sensors in the configuration file.
   * You can find them in console output of the utility. But it is not very convenient if you have many sensors.
@@ -181,7 +183,9 @@ See more detailed [instruction](https://github.com/alex-konshin/gpio-ts#loading-
   ]
   ```  
 
-*This instruction is not finished yet*
+``` diff
+! This instruction is not finished yet
+```
 For now please see article [Running the utility](Running-the-utility).
 
 ### Stopping the utility
@@ -201,11 +205,14 @@ For example, currently it is impossible to assign names to sensor but many REST 
 
 Note that initially you will not be able to define any sensor because you don't know their current rolling codes.
 It is recommended to enable HTTP interface then in your favorite web browser open page `http://<host>:<port>/api/sensors` to get the current list of known sensors.  
-
-*This instruction is not finished yet*
+``` diff
+! This instruction is not finished yet
+```
 For now please see article [Configuration file](Configuration-file).
 
 ### Running the utility
-*This instruction is not finished yet*
+``` diff
+! This instruction is not finished yet
+```
 For now please see article [Running the utility](Running-the-utility).
   
