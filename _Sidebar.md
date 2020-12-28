@@ -4,6 +4,9 @@
 * [Supported receivers](Home#supported-receivers)
 * [Example of wiring RXB6 to Raspberry Pi](Example-of-wiring-RXB6-to-Raspberry-Pi)
 
+# [Getting started](Getting-Started)
+* [Prerequisites](Getting-Started#prerequisites) 
+
 # [How to build](How-to-build)
 * [Building on Raspberry Pi](Building-on-Raspberry-Pi)
 * [Building on MinnowBoard](Building-on-MinnowBoard)

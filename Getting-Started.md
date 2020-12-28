@@ -9,15 +9,17 @@ This article also provides useful recommendations.
   * CPU may be hot and requires cooling. Metals better conduct heat than plastics.
   * The board itself makes a lot of RF noise. Metal case screens this noise.
 Note that RPi 4B is more powerful but it is also hotter that RPi 3B. You may consider to get a case with fan.  
-For example we are running the utility with RPi 4B with [EleDuino Raspberry PI 4 Aluminum Case with Dual Intelligent Temperature Control Fan](https://www.amazon.com/gp/product/B07VPQP15T).
+For example I am running the utility with RPi 4B inside [EleDuino Raspberry PI 4 Aluminum Case with Dual Intelligent Temperature Control Fan](https://www.amazon.com/gp/product/B07VPQP15T).
+
 ![EleDuino Raspberry PI 4 Aluminum Case with Dual Intelligent Temperature Control Fan](images/EleDuino_RPi4_Case.png)
 * Obviously more RAM is better.
 * The utility is tested on Raspbian OS. It is possible to build it on Ubuntu or other Linux distributes but it is not tested and you may have some difficulties.
 
 ### Receiver
 * Currently the utility supports 433.92MHz RF receivers and sensors with [ASK/OOK modulation](https://en.wikipedia.org/wiki/On%E2%80%93off_keying) only. 
-Theoretically it may work with other receiver-sensor pairs that use different frequency if they protocol is compatible with one of supported sensor type. 
-While it is known that some sensors have 315MHz/868MHz/915Mhz clones in different countries but it is not tested. 
+Theoretically it may work with other receiver-sensor pairs that use a different frequency if their protocol is compatible with one of supported sensor type. 
+While it is known that some sensors have 315MHz/868MHz/915Mhz clones in different countries but they are not tested.
+* Receiver RX-RM-5V (it has many clones) is **not** recommended. It is unreliable. Probably it can be turned but it always has worse reception than other tested receivers. 
 * The utility can work with many receivers but it is carefully tested with RXB6 and SeeedStudio RF-R-ASK only.
   * You can buy RXB6 clones from many manufacturers.
   * Both these receivers have good reception.
@@ -28,7 +30,6 @@ There is no need to buy it. You can easily make it by yourself. The following an
   * Just simple jumper wire with right length (17.28 cm / 6.80 inch) can also work fine.
 
 ### Sensors
-Some type of sensors are better than others in terms of signal quality.
 There are several things that you should take into account.
 * The utility supports only sensor types that are listed [here](Home#supported-sensors).
 Sensors uses different modulations and different ways to encode data. Currently the utility supports receivers with [ASK/OOK modulation](https://en.wikipedia.org/wiki/On%E2%80%93off_keying) only. 
