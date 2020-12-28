@@ -132,7 +132,7 @@ Find the utility process using system command `ps -ax | grep f007th` then kill t
   ```
   /bin/sh f007th-rpi/build.sh
   ```
-Executables will be copied in folder `~/f007th-rpi/bin`
+  Executables will be copied in folder `~/f007th-rpi/bin`
 
 - If something went wrong then it is better to build the utility from scratch:
   * Don't forget to copy your configuration files to some other directory if they are located in `~/f007th-rpi`.
@@ -163,7 +163,7 @@ See more detailed [instruction](https://github.com/alex-konshin/gpio-ts#loading-
 
 - Get rolling codes of your sensors. You will need them to define your sensors in the configuration file.
   * You can find them in console output of the utility. But it is not very convenient if you have many sensors.
-  * Open page `http://<host>:8888/api/sensors` in your favorite web browser on any machine on your local network. Just replace `<host` with your RPi host name or IP address.
+  * Open page `http://<host>:8888/api/sensors` in your favorite web browser on any machine on your local network. Just replace `<host>` with your RPi host name or IP address.
   You will get JSON with the list of all sensors which data has been received and decoded.
   For example:
   ```

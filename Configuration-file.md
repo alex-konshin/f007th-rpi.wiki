@@ -61,7 +61,7 @@ Defines the action to be executed when the current value (defined by metric) pas
 gpio 27
 #all-changes
 #verbose
-httpd 8888
+httpd port=8888 www_root=www
 
 server-type InfluxDB
 send-to http://m700.dom:8086/write?db=smarthome
