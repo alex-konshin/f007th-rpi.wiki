@@ -13,7 +13,7 @@ For example I am running the utility with RPi 4B inside [EleDuino Raspberry PI 4
 
 ![EleDuino Raspberry PI 4 Aluminum Case with Dual Intelligent Temperature Control Fan](images/EleDuino_RPi4_Case.png)
 * Obviously more RAM is better.
-* The utility is tested on Raspbian OS. It is possible to build it on Ubuntu or other Linux distributes but it is not tested and you may have some difficulties.
+* The utility is tested on Raspbian OS. It is possible to build it on Ubuntu or other Linux distributions but it is not tested and you may have some difficulties.
 
 ### Receiver
 * Currently the utility supports 433.92MHz RF receivers and sensors with [ASK/OOK modulation](https://en.wikipedia.org/wiki/On%E2%80%93off_keying) only. 
