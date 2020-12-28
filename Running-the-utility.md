@@ -3,14 +3,15 @@ There are 2 executables in this project:
 This executable requires [pigpio library](http://abyz.me.uk/rpi/pigpio/)  to be installed and **must be run as root** (via sudo).
 - **f007th-send** is the same as above but uses [gpio-ts driver](https://github.com/alex-konshin/gpio-ts).
 This executable does not require root privileges but **gpio-ts module must be already loaded** (it can be loaded during system boot).
+See chapter [Choose running mode](Getting-Started#choose-running-mode) for more information.
 
 The utility has multiple command line parameters. But any of them can specified in a [configuration file](Configuration-file).\
 Note that many features can be set in configuration file only because the corresponded command line options do not exist.
 
-#### Stopping the utility
+## Stopping the utility
 Use Ctrl-C or system command kill to terminate utilities.
 
-#### Examples:
+## Examples:
 Print received data on console:
 ```
 sudo f007th-rpi_send -A

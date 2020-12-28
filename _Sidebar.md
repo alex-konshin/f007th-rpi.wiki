@@ -6,7 +6,7 @@
 
 # [Getting started](Getting-Started)
 * [Prerequisites](Getting-Started#prerequisites) 
-* [Installing](Getting-Started#installing) 
+* [Setup](Getting-Started#setup) 
 
 # [How to build](How-to-build)
 * [Building on Raspberry Pi](Building-on-Raspberry-Pi)

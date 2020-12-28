@@ -56,7 +56,14 @@ Telldus FT007TH               | No channels
   * For unknown reason sensor LaCrosse TX7U works worse than others. It sends temperature and humidity in separate packages and repeat them several times but still I observe undecoded data from this sensor. Maybe I need to look at it closely.         
   * I have never owned Fine Offset Electronics WH2 and Telldus FT007TH. Their support was implemented and tested with help of a user who owns them. It works for the user but I have never even seen them.
 
-## Installation
+## Setup
+The following steps are for a simple configuration without support of MQTT and pushing data to REST service or InfluxDB.
+If you need them then you can improve your setup later.   
+For example, if you want to enable [MQTT support](Support-of-MQTT) (this is not usual) then please read this [special instruction](Support-of-MQTT#building-the-utility-with-mqtt-support).
+
+In this instruction we assume that the utility will be created in folder `f007th-rpi` in user home directory.
+Of course you can do it in any other directory but you will need to change some commands.  
+
 ### Choose running mode
 You can run one of 2 executables on Raspberry Pi:
 - **f007th-rpi_send** uses [pigpio library](http://abyz.me.uk/rpi/pigpio/)
@@ -75,5 +82,77 @@ You can run one of 2 executables on Raspberry Pi:
   * This mode is used on my "production" setup at home. As result it is better tested.    
 
 This is your choice but it is recommended to use the second executable (f007th-send with gpio-ts driver).    
+
+### Building gpio-ts driver
+This step is only required if you decided to run the utility with gpio-ts driver.
+
+Please follow steps from chapter [How to build](https://github.com/alex-konshin/gpio-ts) of the driver's README file.  
+
+Note: You have to rebuild the driver every time you update/upgrade Linux kernel. Otherwise the driver may fail to load.
+
+### Building the utility
+- You need to install [libcurl](https://curl.haxx.se/libcurl/) and [microhttpd](https://www.gnu.org/software/libmicrohttpd/) libraries:
+```
+sudo apt-get update
+sudo apt-get install libcurl4-openssl-dev libmicrohttpd-dev
+```
+- If you want to use [pigpio library](http://abyz.co.uk/rpi/pigpio/index.html) then you need to install it.
+Note: It is recommended do not use pigpio but use [gpio-ts driver](https://github.com/alex-konshin/gpio-ts). The driver works better and creates less load to Raspberry Pi CPU.   
+```
+sudo apt-get install pigpio
+```
+- Clone sources from GitHub.  
+The following commands will change the current directory to user's home directory then create new folder `f007th-rpi` and download sources from GitHub:
+```
+cd ~
+git clone https://github.com/alex-konshin/f007th-rpi.git
+```
+- Build binaries
+```
+/bin/sh f007th-rpi/build.sh
+```
+- Executables are created in directory `f007th-rpi/bin`.
+
+#### Re-building or updating the utility
+If you later will need to update/upgrade the utility with newest changes then you just have to do following:
+- Make sure that the utility is not running.
+Find the utility process using system command `ps -ax | grep f007th` then kill the process using command `kill`:
+```
+pi@rpi4:~ $ ps ax | grep f007th
+15926 ?        Sl     0:04 /home/pi/f007th-rpi/bin/f007th-send -c /home/pi/f007th-rpi/bin/f007th-send.cfg
+16984 pts/0    S+     0:00 grep --color=auto f007th
+pi@rpi4:~ $ kill 15926
+```
+- Update you Git repository.
+```
+cd ~/f007th-rpi
+git pull
+```
+- Re-build binaries
+```
+/bin/sh f007th-rpi/build.sh
+```
+Executables will be copied in folder `~/f007th-rpi/bin`
+
+- If something went wrong then it is better to build the utility from scratch:
+  * Don't forget to copy you configuration files to some other directory if they are located in `~/f007th-rpi`.
+  * Delete the folder with command `rm -R ~/f007th-rpi`
+  * Re-clone sources with command `git clone https://github.com/alex-konshin/f007th-rpi.git`
+  * Re-build binaries with command `/bin/sh f007th-rpi/build.sh`
+  * Restore your configuration file.
+  
+### Configuration file
+While it is possible to run utility without configuration file it is highly recommended to create such file.
+Many utility features can be defined/enabled only in configuration file.
+For example, currently it is impossible to assign names to sensor but many REST API requests shows information about defined sensors only. As result, the provided sample home page will not be able to list sensors and show graphs.
+
+*This instruction is not finished yet*
+For now please see article [Configuration file](Configuration-file).  
+  
+
+
+   
+
+
 
 
