@@ -141,18 +141,70 @@ Executables will be copied in folder `~/f007th-rpi/bin`
   * Re-build binaries with command `/bin/sh f007th-rpi/build.sh`
   * Restore your configuration file.
   
+### First start of the utility
+- Load gpio-ts driver if you decided to run the utility with gpio-ts driver. See more detailed [instruction](https://github.com/alex-konshin/gpio-ts#loading-and-unloading-the-driver) in gpio-ts project. 
+```
+sudo insmod gpio-ts.ko gpios=27
+```
+- Start the utility with enabled HTTP server. In the following command port 8888 will be assigned to built-in HTTP server:
+  * with gpio-ts driver:
+```
+~/f007th-rpi/bin/f007th-send -C -A --httpd=8888
+```   
+  * with pigpio library:
+```
+sudo ~/f007th-rpi/bin/f007th-rpi_send -C -A --httpd=8888
+```   
+- You should observe some output on console.   
+*This instruction is not finished yet*
+
+- Get rolling codes of your sensors. You will need them to define your sensors in the configuration file.
+  * You can find them in console output of the utility. But it is not very convenient if you have many sensors.
+  * Open page `http://<host>:8888/api/sensors` in your favorite web browser on any machine on your local network. Just replace `<host` with your RPi host name or IP address.
+  You will get JSON with the list of all sensors which data has been received and decoded.
+  For example:
+```
+[
+{"time":"2020-12-24 13:49:16-0500","type":"F007TH","channel":"5","rolling_code":174,"name":"Kitchen","temperature":718,"humidity":26,"battery_ok":true,"t_hist":3,"h_hist":2},
+{"time":"2020-12-24 13:51:27-0500","type":"00592TXR","channel":"A","rolling_code":92,"name":"Neighbor 1","temperature":537,"humidity":62,"battery_ok":true,"t_hist":7,"h_hist":2},
+{"time":"2020-12-24 13:48:13-0500","type":"F007TH","channel":"1","rolling_code":13,"name":"Server room","temperature":813,"humidity":10,"battery_ok":true,"t_hist":2,"h_hist":2},
+{"time":"2020-12-24 13:50:20-0500","type":"F007TH","channel":"4","rolling_code":12,"name":"Alex office","temperature":761,"humidity":26,"battery_ok":true,"t_hist":3,"h_hist":2},
+{"time":"2020-12-24 13:51:52-0500","type":"00592TXR","channel":"A","rolling_code":146,"name":"Backyard","temperature":525,"humidity":69,"battery_ok":true,"t_hist":3,"h_hist":2},
+{"time":"2020-12-24 13:48:20-0500","type":"TX7","rolling_code":104,"name":"Attic TX7U","temperature":681,"t_hist":2},
+{"time":"2020-12-24 13:48:22-0500","type":"F007TH","channel":"8","rolling_code":227,"name":"Dining room","temperature":757,"humidity":24,"battery_ok":true,"t_hist":2,"h_hist":2},
+{"time":"2020-12-24 13:49:48-0500","type":"F007TH","channel":"8","rolling_code":95,"name":"Dirty room","temperature":606,"humidity":79,"battery_ok":true,"t_hist":3,"h_hist":2},
+{"time":"2020-12-24 13:49:29-0500","type":"F007TH","channel":"3","rolling_code":85,"name":"Roman room","temperature":714,"humidity":32,"battery_ok":true,"t_hist":3,"h_hist":2},
+{"time":"2020-12-24 13:52:05-0500","type":"F007TH","channel":"6","rolling_code":139,"name":"TV room","temperature":708,"humidity":30,"battery_ok":true,"t_hist":3,"h_hist":2},
+{"time":"2020-12-24 13:48:57-0500","type":"F007TH","channel":"7","rolling_code":249,"name":"Garage","temperature":526,"humidity":49,"battery_ok":true,"t_hist":2,"h_hist":2},
+{"time":"2020-12-24 13:49:00-0500","type":"F007TH","channel":"2","rolling_code":184,"name":"Main bedroom","temperature":710,"humidity":33,"battery_ok":true,"t_hist":2,"h_hist":2}
+]
+```  
+
+*This instruction is not finished yet*
+For now please see article [Running the utility](Running-the-utility).
+
+### Stopping the utility
+Find the utility process using system command `ps -ax | grep f007th` then kill the process using command `kill`.
+Example:
+```
+pi@rpi4:~ $ ps ax | grep f007th
+15926 ?        Sl     0:04 /home/pi/f007th-rpi/bin/f007th-send -c /home/pi/f007th-rpi/bin/f007th-send.cfg
+16984 pts/0    S+     0:00 grep --color=auto f007th
+pi@rpi4:~ $ kill 15926
+```
+
 ### Configuration file
 While it is possible to run utility without configuration file it is highly recommended to create such file.
 Many utility features can be defined/enabled only in configuration file.
 For example, currently it is impossible to assign names to sensor but many REST API requests shows information about defined sensors only. As result, the provided sample home page will not be able to list sensors and show graphs.
 
+Note that initially you will not be able to define any sensor because you don't know their current rolling codes.
+It is recommended to enable HTTP interface then in your favorite web browser open page `http://<host>:<port>/api/sensors` to get the current list of known sensors.  
+
 *This instruction is not finished yet*
-For now please see article [Configuration file](Configuration-file).  
+For now please see article [Configuration file](Configuration-file).
+
+### Running the utility
+*This instruction is not finished yet*
+For now please see article [Running the utility](Running-the-utility).
   
-
-
-   
-
-
-
-
