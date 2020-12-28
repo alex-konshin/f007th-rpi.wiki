@@ -1,4 +1,4 @@
-If you want to include MQTT support then please read this [special instruction](Support-of-MQTT#building-the-utility-with-mqtt-support).  
+If you want to enable [MQTT support](Support-of-MQTT) (this is not usual) then please read this [special instruction](Support-of-MQTT#building-the-utility-with-mqtt-support).  
 
 - You need to install [libcurl](https://curl.haxx.se/libcurl/) and [microhttpd](https://www.gnu.org/software/libmicrohttpd/) libraries.
 ```
@@ -10,10 +10,6 @@ Note: It is recommended do not use pigpio but use [gpio-ts driver](https://githu
 ```
 sudo apt-get install pigpio
 ```
-- If you want to use [MQTT](http://mqtt.org/) (this is not usual) then you need to install [Mosquitto](https://github.com/eclipse/mosquitto) libraries:
-```
-sudo apt-get install libmosquitto-dev libmosquittopp-dev libssl-dev
-```  
 - Clone sources from GitHub. The following command will create new sub-directory f007th-rpi in the current directory and download sources
 ```
 git clone https://github.com/alex-konshin/f007th-rpi.git
@@ -24,5 +20,7 @@ git clone https://github.com/alex-konshin/f007th-rpi.git
 ```
 - Executables are created in directory `f007th-rpi/bin`.
 
-Note that `f007th-rpi_send` must be run with root privileges (for example, with `sudo`). 
-Use Ctrl-C or command kill to terminate utilities.
+Note that `f007th-rpi_send` must be run with root privileges (for example, with `sudo`).\
+Executable `f007th-send` should be run as ordinal user. See chapter [Choose running mode](Getting-Started#choose-running-mode) for more information.
+   
+Use Ctrl-C or system command `kill` to terminate the utility.
