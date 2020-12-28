@@ -56,9 +56,24 @@ Telldus FT007TH               | No channels
   * For unknown reason sensor LaCrosse TX7U works worse than others. It sends temperature and humidity in separate packages and repeat them several times but still I observe undecoded data from this sensor. Maybe I need to look at it closely.         
   * I have never owned Fine Offset Electronics WH2 and Telldus FT007TH. Their support was implemented and tested with help of a user who owns them. It works for the user but I have never even seen them.
 
-  
-  
-  
- 
+## Installation
+### Choose running mode
+You can run one of 2 executables on Raspberry Pi:
+- **f007th-rpi_send** uses [pigpio library](http://abyz.me.uk/rpi/pigpio/)
+  * This executable requires [pigpio library](http://abyz.me.uk/rpi/pigpio/) to be installed.
+  * **Security concern** This executable **must be run as root** (via sudo).
+  * **Performance concern** The accuracy of timestamping of level changes is extremely important for correct decoding of RF data. In this mode timestamps are taken in exception handlers in this utility. 
+  As result the precision highly depends on system load and CPU performance. In general decoding is worse in this mode.
+  * **Performance concern** This executable creates more load on the system than f007th-send.        
+  * **Security concern** The utility may execute commands specified in its configuration (action rules and MQTT rules). Note that these commands currently are executed under the same account as the utility itself. It means that they are executed as root.
+  * **Security concern** It is always not a good idea run as root an application that serves HTTP requests. The utility uses open-source library microhttpd that potentially may have security issues.        
+
+- **f007th-send** is the same as above but uses [gpio-ts driver](https://github.com/alex-konshin/gpio-ts).
+  * This executable does not require root privileges but **gpio-ts module must be already loaded**. It can be loaded during system boot or by a command at any time.
+  * **Maintenance concern** The driver has to be re-built every time you upgrade Linux kernel. Otherwise it may fail to load. Unfortunately it cannot be fixed because this is how Linux kernel works with drivers.
+  * The driver processes exceptions in kernel mode and takes timestamps with better precision. It also does noise filtering and that significantly reduces amount of data to be processed by the utility. As result the created total load on the system is lower in this mode.
+  * This mode is used on my "production" setup at home. As result it is better tested.    
+
+This is your choice but it is recommended to use the second executable (f007th-send with gpio-ts driver).    
 
 
