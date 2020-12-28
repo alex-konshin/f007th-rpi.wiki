@@ -34,7 +34,7 @@ There are several things that you should take into account.
 * The utility supports only sensor types that are listed [here](Home#supported-sensors).
 Sensors uses different modulations and different ways to encode data. Currently the utility supports receivers with [ASK/OOK modulation](https://en.wikipedia.org/wiki/On%E2%80%93off_keying) only. 
 Almost every sensor type uses its unique protocol that is not compatible with other types. 
-At the same time there are sensor types with have many clones that can be bought under different brands without or with just little changes.
+At the same time there are sensor types with many clones that can be bought under different brands with or without minor changes.
 For example, Fine Offset Electronics WH2 and Telldus FT007TH (and many others FT007TH clones) are almost the same and their signal modulation and encoding are the same but their packages are different in one bit.
  
 * Some sensors have notion of channels. Actually this is just some field in their RF packages. But it simplifies distinguishing of sensors of the same type. Note that your neighbor may also have sensors of the same type.
