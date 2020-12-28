@@ -41,14 +41,14 @@ For example, Fine Offset Electronics WH2 and Telldus FT007TH (and many others FT
 The utility can also distinguish sensors by "rolling code" which is usually 7 or 8 bits but its value is changed every time you replace their batteries. Then you need to update rolling codes in the utility configuration. 
 The channel number is set by dip switches on the sensor itself. In any case the number of supported channels is very limited.
 
-Sensor type                   | Number of channels
------------------------------ | -------------
-AcuRite 00592TXR              | 3 (A,B,C)
-Ambient Weather F007TH/F007TP | 8 (1..8)
-Auriol HG02832                | 3 (1..3)
-LaCrosse TX3/TX6/TX7          | No channels
-Fine Offset Electronics WH2   | No channels
-Telldus FT007TH               | No channels
+  Sensor type                   | Number of channels
+  ----------------------------- | -------------
+  AcuRite 00592TXR              | 3 (A,B,C)
+  Ambient Weather F007TH/F007TP | 8 (1..8)
+  Auriol HG02832                | 3 (1..3)
+  LaCrosse TX3/TX6/TX7          | No channels
+  Fine Offset Electronics WH2   | No channels
+  Telldus FT007TH               | No channels
 
 * Of course reliability and distance of reception is very important. There is my personal opinion about supported sensors:
   * AcuRite 00592TXR sends data very frequently (probably every 15 seconds) and it can be received from longer distance. For example, I receive data from outside sensor of my neighbor and I don't even know where it is located.
@@ -92,46 +92,46 @@ Note: You have to rebuild the driver every time you update/upgrade Linux kernel.
 
 ### Building the utility
 - You need to install [libcurl](https://curl.haxx.se/libcurl/) and [microhttpd](https://www.gnu.org/software/libmicrohttpd/) libraries:
-```
-sudo apt-get update
-sudo apt-get install libcurl4-openssl-dev libmicrohttpd-dev
-```
+  ```
+  sudo apt-get update
+  sudo apt-get install libcurl4-openssl-dev libmicrohttpd-dev
+  ```
 - If you want to use [pigpio library](http://abyz.co.uk/rpi/pigpio/index.html) then you need to install it.
 Note: It is recommended do not use pigpio but use [gpio-ts driver](https://github.com/alex-konshin/gpio-ts). The driver works better and creates less load to Raspberry Pi CPU.   
-```
-sudo apt-get install pigpio
-```
+  ```
+  sudo apt-get install pigpio
+  ```
 - Clone sources from GitHub.  
 The following commands will change the current directory to user's home directory then create new folder `f007th-rpi` and download sources from GitHub:
-```
-cd ~
-git clone https://github.com/alex-konshin/f007th-rpi.git
-```
+  ```
+  cd ~
+  git clone https://github.com/alex-konshin/f007th-rpi.git
+  ```
 - Build binaries
-```
-/bin/sh f007th-rpi/build.sh
-```
+  ```
+  /bin/sh f007th-rpi/build.sh
+  ```
 - Executables are created in directory `f007th-rpi/bin`.
 
 #### Re-building or updating the utility
 If you later will need to update/upgrade the utility with newest changes then you just have to do following:
 - Make sure that the utility is not running.
 Find the utility process using system command `ps -ax | grep f007th` then kill the process using command `kill`:
-```
-pi@rpi4:~ $ ps ax | grep f007th
-15926 ?        Sl     0:04 /home/pi/f007th-rpi/bin/f007th-send -c /home/pi/f007th-rpi/bin/f007th-send.cfg
-16984 pts/0    S+     0:00 grep --color=auto f007th
-pi@rpi4:~ $ kill 15926
-```
+  ```
+  pi@rpi4:~ $ ps ax | grep f007th
+  15926 ?        Sl     0:04 /home/pi/f007th-rpi/bin/f007th-send -c /home/pi/f007th-rpi/bin/f007th-send.cfg
+  16984 pts/0    S+     0:00 grep --color=auto f007th
+  pi@rpi4:~ $ kill 15926
+  ```
 - Update you Git repository.
-```
-cd ~/f007th-rpi
-git pull
-```
+  ```
+  cd ~/f007th-rpi
+  git pull
+  ```
 - Re-build binaries
-```
-/bin/sh f007th-rpi/build.sh
-```
+  ```
+  /bin/sh f007th-rpi/build.sh
+  ```
 Executables will be copied in folder `~/f007th-rpi/bin`
 
 - If something went wrong then it is better to build the utility from scratch:
@@ -187,12 +187,12 @@ For now please see article [Running the utility](Running-the-utility).
 ### Stopping the utility
 Find the utility process using system command `ps -ax | grep f007th` then kill the process using command `kill`.
 Example:
-```
-pi@rpi4:~ $ ps ax | grep f007th
-15926 ?        Sl     0:04 /home/pi/f007th-rpi/bin/f007th-send -c /home/pi/f007th-rpi/bin/f007th-send.cfg
-16984 pts/0    S+     0:00 grep --color=auto f007th
-pi@rpi4:~ $ kill 15926
-```
+  ```
+  pi@rpi4:~ $ ps ax | grep f007th
+  15926 ?        Sl     0:04 /home/pi/f007th-rpi/bin/f007th-send -c /home/pi/f007th-rpi/bin/f007th-send.cfg
+  16984 pts/0    S+     0:00 grep --color=auto f007th
+  pi@rpi4:~ $ kill 15926
+  ```
 
 ### Configuration file
 While it is possible to run utility without configuration file it is highly recommended to create such file.
