@@ -185,7 +185,7 @@ See more detailed [instruction](https://github.com/alex-konshin/gpio-ts#loading-
 For now please see article [Running the utility](Running-the-utility).
 
 ### Stopping the utility
-You can check that the utility is running by command `pgrep f007th-send` (or `pgrep f007th-rpi_send` if you use it).\   
+You can check that the utility is running by command `pgrep f007th-send` (or `pgrep f007th-rpi_send` if you use it).\
 You can use command `pkill f007th-send` (or `pkill f007th-rpi_send` if you run it) to stop the utility.
 
 ### Configuration file
