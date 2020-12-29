@@ -115,9 +115,9 @@ The following commands will change the current directory to user's home director
 
 #### Re-building or updating the utility
 If you later will need to update/upgrade the utility with newest changes then you just have to do the following:
-- Make sure that the utility is not running.
-  Use command `pkill f007th-send` (or `pkill f007th-rpi_send` if you run this executable) to stop the utility.
-  You can check that the utility is running by command `pgrep f007th-send` (or `pkill f007th-rpi_send` if you use this executable).   
+- Make sure that the utility is not running.\
+  Use command `pkill f007th-send` (or `pkill f007th-rpi_send` if you run this executable) to stop the utility.\
+  You can check that the utility is running by command `pgrep f007th-send` (or `pgrep f007th-rpi_send` if you use this executable).   
 - Update your Git repository.
   ```
   cd ~/f007th-rpi
@@ -185,7 +185,7 @@ See more detailed [instruction](https://github.com/alex-konshin/gpio-ts#loading-
 For now please see article [Running the utility](Running-the-utility).
 
 ### Stopping the utility
-You can check that the utility is running by command `pgrep f007th-send` (or `pkill f007th-rpi_send` if you use it).   
+You can check that the utility is running by command `pgrep f007th-send` (or `pgrep f007th-rpi_send` if you use it).\   
 You can use command `pkill f007th-send` (or `pkill f007th-rpi_send` if you run it) to stop the utility.
 
 ### Configuration file
