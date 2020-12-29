@@ -114,11 +114,11 @@ The following commands will change the current directory to user's home director
 - Executables are created in directory `f007th-rpi/bin`.
 
 #### Re-building or updating the utility
-If you later will need to update/upgrade the utility with newest changes then you just have to do following:
+If you later will need to update/upgrade the utility with newest changes then you just have to do the following:
 - Make sure that the utility is not running.
   Use command `pkill f007th-send` (or `pkill f007th-rpi_send` if you run this executable) to stop the utility.
   You can check that the utility is running by command `pgrep f007th-send` (or `pkill f007th-rpi_send` if you use this executable).   
-- Update you Git repository.
+- Update your Git repository.
   ```
   cd ~/f007th-rpi
   git pull
@@ -131,6 +131,7 @@ If you later will need to update/upgrade the utility with newest changes then yo
 
 - If something went wrong then it is better to build the utility from scratch:
   * Don't forget to copy your configuration files to some other directory if they are located in `~/f007th-rpi`.
+  * Go to your home directory `cd ~` 
   * Delete the folder with command `rm -R ~/f007th-rpi`
   * Re-clone sources with command `git clone https://github.com/alex-konshin/f007th-rpi.git`
   * Re-build binaries with command `/bin/sh f007th-rpi/build.sh`
