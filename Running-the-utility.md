@@ -8,6 +8,16 @@ See chapter [Choose running mode](Getting-Started#choose-running-mode) for more 
 The utility has multiple command line parameters. But any of them can specified in a [configuration file](Configuration-file).\
 Note that many features can be set in configuration file only because the corresponded command line options do not exist.
 
+## Running in background from console
+If you start the utility from shell to run in background (with ampersand at the end of command)
+and close your shell or just logoff then system may close the utility.
+To avoid this problem use command `disown` to detach the process from current shell.
+For example:
+```
+~/f007th-rpi/bin/f007th-send --config ~/f007th-rpi/bin/f007th-send.cfg &
+disown
+```
+
 ## Stopping the utility
 * If you started the utility from the current console and did not executed the command `disown` then you can simply press Ctrl-C to terminate the utility.
 * You can use command `pkill f007th-send` (or `pkill f007th-rpi_send` if you run this executable) to stop the utility.
