@@ -9,7 +9,10 @@ The utility has multiple command line parameters. But any of them can specified 
 Note that many features can be set in configuration file only because the corresponded command line options do not exist.
 
 ## Stopping the utility
-Use Ctrl-C or system command kill to terminate utilities.
+* If you started the utility from the current console and did not executed the command `disown` then you can simply press Ctrl-C to terminate the utility.
+* You can use command `pkill f007th-send` (or `pkill f007th-rpi_send` if you run this executable) to stop the utility.
+
+You can check that the utility is running by command `pgrep f007th-send` (or `pkill f007th-rpi_send` if you use this executable).   
 
 ## Examples:
 Print received data on console:

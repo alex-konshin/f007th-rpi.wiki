@@ -116,13 +116,8 @@ The following commands will change the current directory to user's home director
 #### Re-building or updating the utility
 If you later will need to update/upgrade the utility with newest changes then you just have to do following:
 - Make sure that the utility is not running.
-Find the utility process using system command `ps -ax | grep f007th` then kill the process using command `kill`:
-  ```
-  pi@rpi4:~ $ ps ax | grep f007th
-  15926 ?        Sl     0:04 /home/pi/f007th-rpi/bin/f007th-send -c /home/pi/f007th-rpi/bin/f007th-send.cfg
-  16984 pts/0    S+     0:00 grep --color=auto f007th
-  pi@rpi4:~ $ kill 15926
-  ```
+  Use command `pkill f007th-send` (or `pkill f007th-rpi_send` if you run this executable) to stop the utility.
+  You can check that the utility is running by command `pgrep f007th-send` (or `pkill f007th-rpi_send` if you use this executable).   
 - Update you Git repository.
   ```
   cd ~/f007th-rpi
@@ -189,14 +184,8 @@ See more detailed [instruction](https://github.com/alex-konshin/gpio-ts#loading-
 For now please see article [Running the utility](Running-the-utility).
 
 ### Stopping the utility
-Find the utility process using system command `ps -ax | grep f007th` then kill the process using command `kill`.
-Example:
-  ```
-  pi@rpi4:~ $ ps ax | grep f007th
-  15926 ?        Sl     0:04 /home/pi/f007th-rpi/bin/f007th-send -c /home/pi/f007th-rpi/bin/f007th-send.cfg
-  16984 pts/0    S+     0:00 grep --color=auto f007th
-  pi@rpi4:~ $ kill 15926
-  ```
+You can check that the utility is running by command `pgrep f007th-send` (or `pkill f007th-rpi_send` if you use it).   
+You can use command `pkill f007th-send` (or `pkill f007th-rpi_send` if you run it) to stop the utility.
 
 ### Configuration file
 While it is possible to run utility without configuration file it is highly recommended to create such file.
