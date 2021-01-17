@@ -49,7 +49,7 @@ The channel number is set by dip switches on the sensor itself. In any case the 
   LaCrosse TX3/TX6/TX7          | No channels
   Fine Offset Electronics WH2   | No channels
   Telldus FT007TH               | No channels
-  TFA Twin Plus 30.3049 / Conrad KW9010 / Ea2 BL999 | | 3 (1..3)
+  TFA Twin Plus 30.3049 / Conrad KW9010 / Ea2 BL999 | 3 (1..3)
 
 * Of course reliability and distance of reception is very important. There is my personal opinion about supported sensors:
   * AcuRite 00592TXR sends data very frequently (probably every 15 seconds) and it can be received from longer distance. For example, I receive data from outside sensor of my neighbor and I don't even know where it is located.
