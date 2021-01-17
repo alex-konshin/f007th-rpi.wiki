@@ -35,6 +35,8 @@ This project currently supports and tested with following sensors:
 - [LaCrosse TX7U](https://www.lacrossetechnology.com/tx7u) (probably TX3/TX6 may also work)  
 - [Auriol HG02832 (IAN 283582)](https://manuall.co.uk/auriol-ian-283582-weather-station/)    
 - Fine Offset Electronics WH2 / Telldus FT007TH / Renkforce FT007TH and other clones    
+- TFA Twin Plus 30.3049 / Conrad KW9010 / Ea2 BL999
+- 1-wire sensor (not RF) DS18B20
 
 ### Supported platforms
 Following platforms are supported and tested:

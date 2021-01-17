@@ -49,12 +49,14 @@ The channel number is set by dip switches on the sensor itself. In any case the 
   LaCrosse TX3/TX6/TX7          | No channels
   Fine Offset Electronics WH2   | No channels
   Telldus FT007TH               | No channels
+  TFA Twin Plus 30.3049 / Conrad KW9010 / Ea2 BL999 | | 3 (1..3)
 
 * Of course reliability and distance of reception is very important. There is my personal opinion about supported sensors:
   * AcuRite 00592TXR sends data very frequently (probably every 15 seconds) and it can be received from longer distance. For example, I receive data from outside sensor of my neighbor and I don't even know where it is located.
   * Ambient Weather F007TH sends data about once per minute and has good signal quality. The range is probably worse than AcuRite 00592TXR but it is still good. Sometimes I receive data from sensor F007TP which is probably in a pool of one of my neighbor. I currently have 9 F007TH sensors at my house.
-  * For unknown reason sensor LaCrosse TX7U works worse than others. It sends temperature and humidity in separate packages and repeat them several times but still I observe undecoded data from this sensor. Maybe I need to look at it closely.         
+  * LaCrosse TX7U works fine after I fixed checksum comparison. It sends temperature and humidity in separate packages and repeat them several times. Cannot tell anything about its range.          
   * I have never owned Fine Offset Electronics WH2 and Telldus FT007TH. Their support was implemented and tested with help of a user who owns them. It works for the user but I have never even seen them.
+  * TFA Twin Plus 30.3049 (also known as Conrad KW9010 or Ea2 BL999) works fine. It sends packages about once per minute and repeated it 3 times. Theoretically this sensor supports 3 channels but I could not find how to change the channel. It has have 6-bit rolling code that is changed when its battery is changed. Cannot tell anything about its range.
 
 ## Setup
 The following steps are for a simple configuration without support of MQTT and pushing data to REST service or InfluxDB.

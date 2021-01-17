@@ -32,6 +32,7 @@ Warning: Argument `<channel>` is not optional: You must specify it if this parti
 - For sensors f007th and f007tp it should be a number 1..8.
 - For sensors hg02832 it should be number 1..3.
 - Sensors TX6/TX7U, WH2, ft007th(do not confuse with f007th) have no channels. They are distinguished by rolling code only.
+- Sensors TFA Twin Plus 30.3049 (also known as Conrad KW9010 or Ea2 BL999) have 3 channels but I don't know how to change the channel - I do not see any dip switches. They have 6-bit rolling code.
 
 ### Command `httpd`
 ```
@@ -61,28 +62,53 @@ Defines the action to be executed when the current value (defined by metric) pas
 gpio 27
 #all-changes
 #verbose
+
+# Enable support of 1-wire sensors DS18B20 (it is experimental but should work on Raspberry Pi)
+# Be sure that 1-wire support is enabled on your Raspberry Pi.
+w1 enable_DS18B20=true
+
+# Listen for HTTP requests on port 8888.
+# It allows to send REST requests and/or download files or HTML pages from www_root directory.
+# If the path in www_root is relative than it is based on the location of this configuration file.
 httpd port=8888 www_root=www
 
-server-type InfluxDB
-send-to http://m700.dom:8086/write?db=smarthome
+#server-type InfluxDB
+#send-to http://m700.dom:8086/write?db=smarthome
 max-gap 5
 
+# If the path is relative than it is based on the location of this configuration file.
 log-file "f007th-send.log"
 
-sensor f007th   1  13 "Server room"
-sensor f007th   2  19 "Main bedroom"
-sensor f007th   4 120 "Alex office"
-sensor f007th   5 174 "Kitchen"
-sensor f007th   6  48 "TV room"
-sensor f007th   7  88 "Garage"
+# Dump sequences to a file
+dump     f007th-send_dump.log decoded=false max_duration=4200 min_sequence_length=70
 
-sensor f007th   1  191 "Neighbor 2"
-sensor 00592txr A 0x5c "Neighbor 1"
-sensor 00592txr A  146 "Backyard"
+#sensor <type> <channel> <rolling_code> <name>
+# Channel must be omitted if it is not supported by the sensor.
+sensor f007th    1   13 "Server room"
+sensor f007th    2  184 "Main bedroom"
+sensor f007th    3   85 "Roman room"
+sensor f007th    4   12 "Alex office"
+sensor tfa303049 1   41 "Alex office TFA"
+sensor f007th    5  174 "Kitchen"
+sensor f007th    6  139 "TV room"
+sensor f007th    7  249 "Garage"
+sensor f007th    7  196 "Attic"
+sensor f007th    8   95 "Dirty room"
+sensor f007th    8  227 "Dining room"
 
-sensor tx6  104 "LaCrosse TX7U 1" # note that channel is missing
-sensor tx6   92 "LaCrosse TX7U 2"
+sensor f007th    1  191 "Neighbor 2"
+sensor 00592txr  A 1628 "Neighbor 1"
+sensor 00592txr  A 2450 "Backyard"
 
+sensor tx6          109 "Attic TX7U"
+sensor tx6           92 "LaCrosse TX7U 2"
+
+# Example of declaration of DS18B20 sensor.
+# Identifier of the sensor if the last 8 characters of the folder in /sys/bus/w1/devices that is associated with the sensor.
+# For example, if foldr name is "28-000004ce62c7" then id is 04ce62c7.
+sensor ds18b20 04ce62c7 "Server room DS18B20"
+
+# definition of action with schedule, thresholds amd commands to be executed
 action_rule id=test1 sensor="Auriol" metric=F cmd_hi="echo \"test1 cmd_hi %F\"" cmd_lo="echo \"test1 cmd_lo %F\"" bounds=72.5..73.5[10:00]73..74[17:00]72..75[8:00]
 
 # multiline definition: lines started with blanks continues definition of command
