@@ -66,11 +66,40 @@ Argument `keepalive` specifies the number of seconds after which the broker shou
 Arguments "protocol", "certificate", "tls_insecure", "tls_version" are not implemented yet but they are planned.
 
 ### Command `mqtt_rule`
+```
+mqtt_rule [id=<rule_name>] sensor=<sensor_name> metric={F|C|H|B} topic=<topic_on_MQTT_broker> [msg=<messge_format>] [{hi|lo}=<bound>] [lock=<rule_names>] [unlock=<rule_name>]
+```
+Defines a rule that will send a message to MQTT broker and/or lock/unlock rules if the requested conditions are met.
+ 
+Argument `metric` specifies the type of the tracked value that triggers the message. If this argument is not specified then it is assumed a temperature. If configuration option `celsius` is specified then metric is `C`, otherwise it is `F`.\
+Optionally you can specify high/low limit(bound) of the value to activate this rule. If you need to specify a range and/or schedule where/when the rule is triggered then look at command `mqtt_bounds_rule` described below.
+   
+Metric type can be:
+- F the temperature in Fahrenheit;
+- C the temperature in Celsius;
+- H the relative humidity;
+- B the status of the battery.
 
-TODO
+Argument `msg` may specify the message to be sent to MQTT broker. It is optional. If it is not specified then the message is not sent and in fact the rule will do nothing related to MQTT but the rule still may lock/unlock other rules.\  
+The value of this argument is an arbitrary string with optional inserts. You can quote the string to include blanks and other special symbols, for example: msg="Room temperature %CC". 
+Insert types that can be used in `message_format`:
+- %N the name of the sensor;
+- %I the name of the rule;
+- %F the temperature in Fahrenheit, for example: "72.1";
+- %C the temperature in Celsius, for example: "20.1";
+- %F the temperature in deciFahrenheit, for example: "721" (it means 72.1F);
+- %c the temperature in deciCelsius, for example: "201" (it means 20.1C);
+- %H the relative humidity (percents), for example: "20";
+- %B the status of battery (0 - low, 1 - OK), for example: "1";
+- %b the status of battery ("OK" or "Low"), for example: "OK";
+- %% the symbol percent itself.
+
+The rule may lock/unlock other rules. It can lock itself. If some rule is locked then it will not be triggered. It may be used to prevent repeating of messages when the value passes some bound.
+For example, if you set lo=20 then the rule will be triggered every time when the sensor reports a value that exceeds 20. 
+But note that a rule cannot unlock itself. It should be done by another rule.  
 
 ```
-# A rule that always sends temperature in Fahrenheit to broker
+# A rule that always sends temperature in Fahrenheit to the broker
 mqtt_rule id=alex_office sensor="Alex office" metric=F topic=sensors/temperature/alex_office msg=%F
 ```
 

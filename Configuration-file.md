@@ -104,14 +104,14 @@ sensor tx6          109 "Attic TX7U"
 sensor tx6           92 "LaCrosse TX7U 2"
 
 # Example of declaration of DS18B20 sensor.
-# Identifier of the sensor if the last 8 characters of the folder in /sys/bus/w1/devices that is associated with the sensor.
-# For example, if foldr name is "28-000004ce62c7" then id is 04ce62c7.
+# Identifier of the sensor is the last 8 characters of the folder in /sys/bus/w1/devices that is associated with the sensor.
+# For example, if folder name is "28-000004ce62c7" then id is 04ce62c7.
 sensor ds18b20 04ce62c7 "Server room DS18B20"
 
-# definition of action with schedule, thresholds amd commands to be executed
+# definition of action with schedule, thresholds and commands to be executed
 action_rule id=test1 sensor="Auriol" metric=F cmd_hi="echo \"test1 cmd_hi %F\"" cmd_lo="echo \"test1 cmd_lo %F\"" bounds=72.5..73.5[10:00]73..74[17:00]72..75[8:00]
 
-# multiline definition: lines started with blanks continues definition of command
+# multiline definition: a line that starts with blanks continues definition of the command on the previous line
 action_rule id=test2 sensor="Auriol"
   metric=F bounds=72.5..73.5[10:00]73..74[17:00]72..75[8:00]
   cmd_hi="echo \"test2 cmd_hi %F\""
