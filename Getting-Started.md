@@ -38,7 +38,8 @@ At the same time there are sensor types with many clones that can be bought unde
 For example, Fine Offset Electronics WH2 and Telldus FT007TH (and many others FT007TH clones) are almost the same and their signal modulation and encoding are the same but their packages are different in one bit.
  
 * Some sensors have notion of channels. Actually this is just some field in their RF packages. But it simplifies distinguishing of sensors of the same type. Note that your neighbor may also have sensors of the same type.
-The utility can also distinguish sensors by "rolling code" which is usually 7 or 8 bits but its value is changed every time you replace their batteries. Then you need to update rolling codes in the utility configuration. 
+You may have more sensors in your setup than the number of channels supported by a particular sensor type. It is possible because the utility distinguishes sensors by "rolling code" which is usually 7 or 8 bits. 
+But take into account that rolling code is changed every time you replace sensor's batteries. Then you need to update rolling codes in the utility configuration.
 The channel number is set by dip switches on the sensor itself. In any case the number of supported channels is very limited.
 
   Sensor type                   | Number of channels
@@ -195,9 +196,6 @@ While it is possible to run utility without configuration file it is highly reco
 Many utility features can be defined/enabled only in configuration file.
 For example, currently it is impossible to assign names to sensor but many REST API requests shows information about defined sensors only. As result, the provided sample home page will not be able to list sensors and show graphs.
 
-Note that initially you will not be able to define any sensor because you don't know their current rolling codes.
-It is recommended to enable HTTP interface (run the utility with arguments `-A --httpd=8888`) then after 15...60 minutes open in your favorite web browser the page `http://<host>:8888/api/sensors` to get the current list of known sensors.
-
 - Copy sample configuration files to `bin` folder:
   ```
   cd ~/f007th-rpi
@@ -210,6 +208,8 @@ It is recommended to enable HTTP interface (run the utility with arguments `-A -
   ``` diff
   ! IMPORTANT: Define your own sensors. Definitions of sensors from the example will not work for you.
   ```
+  Note that you will not be able to define any sensor if you don't know their current rolling codes.
+  It is recommended to enable HTTP interface (run the utility with arguments `-A --httpd=8888`) then after 15...60 minutes open in your favorite web browser the page `http://<host>:8888/api/sensors` to get the list of known sensors.
   ```
   sensor <type> [<channel>] <rolling_code> <name>
   ```
