@@ -213,15 +213,19 @@ It is recommended to enable HTTP interface (run the utility with arguments `-A -
   ```
   sensor <type> [<channel>] <rolling_code> <name>
   ```
-  Defines a sensor and gives a name to it. This name is printed or sent to server with sensor's data. An argument `<name>` can be any word without blanks or quoted string.\
+  Argument `name` defines an arbitrary name of the sensor. It is printed or sent to server with sensor's data. It can be any word without blanks or any valid quoted string.\
   Argument `<type>` could be one of (case insensitive): `f007th`, `f007tp`, `00592txr`, `hg02832`, `tx6`, `wh2`, `ft007th`.\
   Argument `<rolling_code>` may be decimal number or hex number started with `0x`.\
   Warning: Argument `<channel>` is not optional: You must specify it if this particular sensor type has channels:
   - For sensors of type 00592txr the value of channel is A, B or C.
   - For sensors f007th and f007tp it should be a number 1..8.
-  - For sensors hg02832 it should be number 1..3.
-  - Sensors TX6/TX7U, WH2, ft007th(do not confuse with f007th) have no channels. They are distinguished by rolling code only.
+  - For sensors hg02832 it should be a number 1..3.
+  - Sensors TX6/TX7U, WH2, ft007th (do not confuse with f007th) have no channels. They are distinguished by rolling code only.
   - Sensors TFA Twin Plus 30.3049 (also known as Conrad KW9010 or Ea2 BL999) have 3 channels but I don't know how to change the channel - I do not see any dip switches. They have 6-bit rolling code.
+  ``` diff
+  ! IMPORTANT: Rolling code is changed every time you disconnect sensor batteries.
+  ! You have to update codes in configuration files after replacing batteries.
+  ```
 - It is recommended to enable built-in HTTP server with command `httpd`. It provides an easy way to monitor current temperatures and other values from any web browser that has access to your setup. This functionality does not require installation of any other servers.
 
 ### Running the utility
@@ -236,7 +240,8 @@ Start the utility with the configuration that you just created:
   ```
 Symbol ampersand (`&`) at the end of the command means running of the command in background.    
 ``` diff
-! IMPORTANT: The utility may be killed when you exit the shell or close your terminal window. You have to run command "disown" to prevent it. 
+! IMPORTANT: The utility may be killed when you exit the shell or close your terminal window.
+! You have to run command "disown" to prevent it. 
 ```
 Run command disown to prevent killing of the utility after closing the shell or terminal window: 
 ```
