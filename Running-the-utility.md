@@ -11,7 +11,7 @@ Note that many features can be set in configuration file only because the corres
 ## Running in background from console
 If you start the utility from shell to run in background (with ampersand at the end of command)
 and close your shell or just logoff then system may close the utility.
-To avoid this problem use command `disown` to detach the process from current shell.
+To avoid this problem use command `disown` to detach the process from the current shell.
 For example:
 ```
 ~/f007th-rpi/bin/f007th-send --config ~/f007th-rpi/bin/f007th-send.cfg &

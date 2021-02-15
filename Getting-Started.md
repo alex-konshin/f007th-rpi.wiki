@@ -196,15 +196,59 @@ Many utility features can be defined/enabled only in configuration file.
 For example, currently it is impossible to assign names to sensor but many REST API requests shows information about defined sensors only. As result, the provided sample home page will not be able to list sensors and show graphs.
 
 Note that initially you will not be able to define any sensor because you don't know their current rolling codes.
-It is recommended to enable HTTP interface then in your favorite web browser open page `http://<host>:<port>/api/sensors` to get the current list of known sensors.  
-``` diff
-! This instruction is not finished yet
-```
-For now please see article [Configuration file](Configuration-file).
+It is recommended to enable HTTP interface (run the utility with arguments `-A --httpd=8888`) then after 15...60 minutes open in your favorite web browser the page `http://<host>:8888/api/sensors` to get the current list of known sensors.
+
+- Copy sample configuration files to `bin` folder:
+  ```
+  cd ~/f007th-rpi
+  cp sample/f007th-send.cfg bin 
+  mkdir bin/www
+  cp sample/www/index.html bin/www 
+  ```
+   
+- Review and edit configuration file `bin/f007th-send.cfg`. You can find more information about configuration command in articls [Configuration file](Configuration-file) and [Command line arguments](Command-line-arguments).     
+  ``` diff
+  ! IMPORTANT: Define your own sensors. Definitions of sensors from the example will not work for you.
+  ```
+  ```
+  sensor <type> [<channel>] <rolling_code> <name>
+  ```
+  Defines a sensor and gives a name to it. This name is printed or sent to server with sensor's data. An argument `<name>` can be any word without blanks or quoted string.\
+  Argument `<type>` could be one of (case insensitive): `f007th`, `f007tp`, `00592txr`, `hg02832`, `tx6`, `wh2`, `ft007th`.\
+  Argument `<rolling_code>` may be decimal number or hex number started with `0x`.\
+  Warning: Argument `<channel>` is not optional: You must specify it if this particular sensor type has channels:
+  - For sensors of type 00592txr the value of channel is A, B or C.
+  - For sensors f007th and f007tp it should be a number 1..8.
+  - For sensors hg02832 it should be number 1..3.
+  - Sensors TX6/TX7U, WH2, ft007th(do not confuse with f007th) have no channels. They are distinguished by rolling code only.
+  - Sensors TFA Twin Plus 30.3049 (also known as Conrad KW9010 or Ea2 BL999) have 3 channels but I don't know how to change the channel - I do not see any dip switches. They have 6-bit rolling code.
+- It is recommended to enable built-in HTTP server with command `httpd`. It provides an easy way to monitor current temperatures and other values from any web browser that has access to your setup. This functionality does not require installation of any other servers.
 
 ### Running the utility
+Start the utility with the configuration that you just created:
+  * with gpio-ts driver:
+  ```
+  ~/f007th-rpi/bin/f007th-send -c ~/f007th-rpi/bin/f007th-send.cfg&
+  ```   
+  * with pigpio library:
+  ```
+  sudo ~/f007th-rpi/bin/f007th-rpi_send -c ~/f007th-rpi/bin/f007th-send.cfg&
+  ```
+Symbol ampersand (`&`) at the end of the command means running of the command in background.    
+``` diff
+! IMPORTANT: The utility may be killed when you exit the shell or close your terminal window. You have to run command "disown" to prevent it. 
+```
+Run command disown to prevent killing of the utility after closing the shell or terminal window: 
+```
+disown
+```
+
+### View the current value with web browser 
+If you enabled built-in HTTP server then you can use any web browser to view the last received data from **defined** sensors and graph of temperature for the last 24 hours.
+Please note that receiving of enough data for drawing graphs takes time and usually requires several hours to get a nice graph like below:   
+![Example of web page](images/rpi-www-screenshot.png)
+
 ``` diff
 ! This instruction is not finished yet
 ```
-For now please see article [Running the utility](Running-the-utility).
   
