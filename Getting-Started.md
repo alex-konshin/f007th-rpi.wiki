@@ -38,7 +38,7 @@ At the same time there are sensor types with many clones that can be bought unde
 For example, Fine Offset Electronics WH2 and Telldus FT007TH (and many others FT007TH clones) are almost the same and their signal modulation and encoding are the same but their packages are different in one bit.
  
 * Some sensors have notion of channels. Actually this is just some field in their RF packages. But it simplifies distinguishing of sensors of the same type. Note that your neighbor may also have sensors of the same type.
-You may have more sensors in your setup than the number of channels supported by a particular sensor type. It is possible because the utility distinguishes sensors by "rolling code" which is usually 7 or 8 bits. 
+You can have more sensors in your setup than the number of channels supported by a particular sensor type. It is possible because the utility distinguishes sensors by "rolling code" which is usually 7 or 8 bits. 
 But take into account that rolling code is changed every time you replace sensor's batteries. Then you need to update rolling codes in the utility configuration.
 The channel number is set by dip switches on the sensor itself. In any case the number of supported channels is very limited.
 
@@ -248,7 +248,7 @@ Run command disown to prevent killing of the utility after closing the shell or 
 disown
 ```
 
-### View the current value with web browser 
+### View the current values with web browser 
 If you enabled built-in HTTP server then you can use any web browser to view the last received data from **defined** sensors and graph of temperature for the last 24 hours.
 Please note that receiving of enough data for drawing graphs takes time and usually requires several hours to get a nice graph like below:   
 ![Example of web page](images/rpi-www-screenshot.png)
