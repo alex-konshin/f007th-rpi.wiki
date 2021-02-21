@@ -10,6 +10,6 @@ git clone https://github.com/alex-konshin/f007th-rpi.git
 ```
 - Build
 ```
-/bin/bash f007th-rpi/f007th-ts-x86_64/build.sh
+/bin/bash ~/f007th-rpi/build.sh
 ```
 - Executable file `f007th-send` is created in directory `~/bin`.

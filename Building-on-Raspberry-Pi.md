@@ -32,7 +32,7 @@ If you later will need to update/upgrade the utility with newest changes then yo
   ```
 - Re-build binaries
   ```
-  /bin/sh ~/f007th-rpi/build.sh
+  /bin/bash ~/f007th-rpi/build.sh
   ```
   Executables will be copied in folder `~/f007th-rpi/bin`
 
