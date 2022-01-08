@@ -16,7 +16,7 @@ If you want to enable [MQTT support](Support-of-MQTT) (this is not usual) then p
   ```
 - Build
   ```
-  /bin/sh f007th-rpi/build.sh
+  /bin/bash f007th-rpi/build.sh
   ```
 - Executables are created in directory `f007th-rpi/bin`.
 
@@ -32,7 +32,7 @@ If you later will need to update/upgrade the utility with newest changes then yo
   ```
 - Re-build binaries
   ```
-  /bin/sh ~/f007th-rpi/build.sh
+  /bin/bash ~/f007th-rpi/build.sh
   ```
   Executables will be copied in folder `~/f007th-rpi/bin`
 
@@ -41,5 +41,5 @@ If you later will need to update/upgrade the utility with newest changes then yo
   * Go to your home directory (actually to any directory except the directory with utility sources) `cd ~` 
   * Delete sources directory with command `rm -R ~/f007th-rpi`
   * Re-clone sources with command `git clone https://github.com/alex-konshin/f007th-rpi.git`
-  * Re-build binaries with command `/bin/sh ~/f007th-rpi/build.sh`
+  * Re-build binaries with command `/bin/bash ~/f007th-rpi/build.sh`
   * Restore your configuration file.
