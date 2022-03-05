@@ -87,7 +87,7 @@ Insert types that can be used in `message_format`:
 - %I the name of the rule;
 - %F the temperature in Fahrenheit, for example: "72.1";
 - %C the temperature in Celsius, for example: "20.1";
-- %F the temperature in deciFahrenheit, for example: "721" (it means 72.1F);
+- %f the temperature in deciFahrenheit, for example: "721" (it means 72.1F);
 - %c the temperature in deciCelsius, for example: "201" (it means 20.1C);
 - %H the relative humidity (percents), for example: "20";
 - %B the status of battery (0 - low, 1 - OK), for example: "1";
