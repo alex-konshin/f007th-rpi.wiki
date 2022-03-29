@@ -53,6 +53,7 @@ Warning: Argument `<channel>` is not optional: You must specify it if this parti
 - For sensors f007th and f007tp it should be a number 1..8.
 - For sensors hg02832 it should be number 1..3.
 - Sensors TX6/TX7U, WH2, ft007th(do not confuse with f007th) have no channels. They are distinguished by rolling code only.
+- For sensors tx141 it should be a number 1..4 even if if the channel cannot be set on a particular model.
 
 ### Command `mqtt_broker`
 ```
@@ -145,6 +146,7 @@ sensor 00592txr A 146 "Backyard"
 
 sensor tx6        104 "LaCrosse TX7U 1"
 sensor tx6         92 "LaCrosse TX7U 2"
+sensor tx141    1  55 "LaCrosse TX141TH-BV3"
 
 # MQTT broker connection information
 mqtt_broker host=m700.dom port=1883 client_id=RPi4 user=pi password=censored

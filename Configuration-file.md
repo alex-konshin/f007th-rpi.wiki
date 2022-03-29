@@ -30,7 +30,8 @@ Argument `<rolling_code>` may be decimal number or hex number started with `0x`.
 Warning: Argument `<channel>` is not optional: You must specify it if this particular sensor type has channels:
 - For sensors of type 00592txr the value of channel is A, B or C.
 - For sensors f007th and f007tp it should be a number 1..8.
-- For sensors hg02832 it should be number 1..3.
+- For sensors hg02832 it should be a number 1..3.
+- For sensors tx141 it should be a number 1..4 even if if the channel cannot be set on a particular model.
 - Sensors TX6/TX7U, WH2, ft007th(do not confuse with f007th) have no channels. They are distinguished by rolling code only.
 - Sensors TFA Twin Plus 30.3049 (also known as Conrad KW9010 or Ea2 BL999) have 3 channels but I don't know how to change the channel - I do not see any dip switches. They have 6-bit rolling code.
 
@@ -83,7 +84,7 @@ log-file "f007th-send.log"
 dump     f007th-send_dump.log decoded=false max_duration=4200 min_sequence_length=70
 
 #sensor <type> <channel> <rolling_code> <name>
-# Channel must be omitted if it is not supported by the sensor.
+# Channel must be omitted if it is not supported by this sensor type.
 sensor f007th    1   13 "Server room"
 sensor f007th    2  184 "Main bedroom"
 sensor f007th    3   85 "Roman room"
@@ -102,6 +103,7 @@ sensor 00592txr  A 2450 "Backyard"
 
 sensor tx6          109 "Attic TX7U"
 sensor tx6           92 "LaCrosse TX7U 2"
+sensor tx141     1   55 "LaCrosse TX141TH-BV3"
 
 # Example of declaration of DS18B20 sensor.
 # Identifier of the sensor is the last 8 characters of the folder in /sys/bus/w1/devices that is associated with the sensor.
