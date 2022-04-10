@@ -106,6 +106,11 @@ Note: It is recommended do not use pigpio but use [gpio-ts driver](https://githu
   ```
   sudo apt-get install pigpio
   ```
+- Install git if it is not installed on your system.
+  ```
+  sudo apt-get install git
+  ```
+  You may need to take additional steps to configure your git setup.
 - Clone sources from GitHub.  
 The following commands will change the current directory to user's home directory then create new folder `f007th-rpi` and download sources from GitHub:
   ```
