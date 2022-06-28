@@ -119,7 +119,7 @@ The following commands will change the current directory to user's home director
   ```
 - Build binaries
   ```
-  /bin/sh f007th-rpi/build.sh
+  /bin/bash f007th-rpi/build.sh
   ```
 - Executables are created in directory `f007th-rpi/bin`.
 
@@ -135,7 +135,7 @@ If you later will need to update/upgrade the utility with newest changes then yo
   ```
 - Re-build binaries
   ```
-  /bin/sh f007th-rpi/build.sh
+  /bin/bash f007th-rpi/build.sh
   ```
   Executables will be copied in folder `~/f007th-rpi/bin`
 
@@ -144,7 +144,7 @@ If you later will need to update/upgrade the utility with newest changes then yo
   * Go to your home directory `cd ~` 
   * Delete the folder with command `rm -R ~/f007th-rpi`
   * Re-clone sources with command `git clone https://github.com/alex-konshin/f007th-rpi.git`
-  * Re-build binaries with command `/bin/sh f007th-rpi/build.sh`
+  * Re-build binaries with command `/bin/bash f007th-rpi/build.sh`
   * Restore your configuration file.
   
 ### First start of the utility
